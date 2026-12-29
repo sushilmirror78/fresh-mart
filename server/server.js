@@ -83,7 +83,15 @@ app.use('/api', apiLimiter);
 // Serve uploaded images safely
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Health check
+// Root & Health check
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    message: 'Fresh Mart API Server is live',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     success: true,
