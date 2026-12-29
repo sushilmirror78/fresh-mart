@@ -18,6 +18,8 @@ const connectDB = async () => {
     cachedPromise = mongoose
       .connect(uri, {
         autoIndex: process.env.NODE_ENV !== 'production',
+        serverSelectionTimeoutMS: 5000,
+        connectTimeoutMS: 5000,
       })
       .then((conn) => {
         console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
