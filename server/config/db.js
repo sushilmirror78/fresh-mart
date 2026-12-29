@@ -1,6 +1,12 @@
 const mongoose = require('mongoose');
 
+let cachedPromise = null;
+
 const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   const uri = process.env.MONGO_URI;
   if (!uri) {
     throw new Error('MONGO_URI is not defined in environment variables');
@@ -8,12 +14,22 @@ const connectDB = async () => {
 
   mongoose.set('strictQuery', true);
 
-  const conn = await mongoose.connect(uri, {
-    autoIndex: process.env.NODE_ENV !== 'production',
-  });
+  if (!cachedPromise) {
+    cachedPromise = mongoose
+      .connect(uri, {
+        autoIndex: process.env.NODE_ENV !== 'production',
+      })
+      .then((conn) => {
+        console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+        return conn;
+      })
+      .catch((err) => {
+        cachedPromise = null;
+        throw err;
+      });
+  }
 
-  console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
-  return conn;
+  return cachedPromise;
 };
 
 const supportsTransactions = () => {
