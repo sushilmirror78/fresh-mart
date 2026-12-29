@@ -106,9 +106,12 @@ app.use('/api', async (_req, res, next) => {
     await connectDB();
     next();
   } catch (err) {
+    const hasUri = Boolean(process.env.MONGO_URI);
     res.status(503).json({
       success: false,
-      message: 'Database connection unavailable. Please configure MONGO_URI.',
+      message: hasUri
+        ? `Database connection failed: ${err.message}`
+        : 'MONGO_URI is not set in fresh-mart-api environment variables.',
     });
   }
 });
