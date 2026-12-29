@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FECDD3"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="180" rx="22" fill="url(#g)"/>
+  <circle cx="195" cy="36" r="46" fill="#E11D48" opacity="0.16"/>
+  <circle cx="42" cy="152" r="34" fill="#E11D48" opacity="0.12"/>
+  <g transform="translate(120,76)"><polygon points="-38,-14 -20,0 -38,14" fill="#F43F5E"/><polygon points="38,-14 20,0 38,14" fill="#F43F5E"/><rect x="-22" y="-16" width="44" height="32" rx="12" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/><path d="M-8,-14 L8,14" stroke="#FEF3C7" stroke-width="4" opacity="0.7"/></g>
+  <text x="120" y="148" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="16" fill="#14532D">Toffee</text>
+  <text x="120" y="165" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="10" fill="#4B5A53">Fresh Mart • Placeholder</text>
+</svg>

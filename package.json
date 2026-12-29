@@ -1,0 +1,19 @@
+{
+  "name": "fresh-mart",
+  "version": "1.0.0",
+  "description": "Fresh Mart — Grocery E-Commerce Platform for Savariya Kirana Store, Ratlam (MP)",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"green,yellow\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "seed:data": "npm --prefix server run seed:data"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
