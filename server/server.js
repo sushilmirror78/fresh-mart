@@ -92,6 +92,19 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Ensure MongoDB connection in serverless environments
+app.use('/api', async (_req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(503).json({
+      success: false,
+      message: 'Database connection unavailable. Please configure MONGO_URI.',
+    });
+  }
+});
+
 // REST API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
